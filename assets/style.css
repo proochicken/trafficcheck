@@ -1,0 +1,79 @@
+/* STYLE.CSS - giao diện riêng, viết thêm trên Bootstrap 5 */
+
+body {
+  font-family: "Be Vietnam Pro", Arial, sans-serif; /* font sans-serif */
+  background: #f3f5f9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.site-footer { margin-top: auto; }
+
+/* Thanh menu, phần đầu trang, chân trang: màu xanh đậm */
+.site-nav, .hero, .site-footer { background: #0f2747; color: #fff; }
+.hero { padding: 3.5rem 0; border-bottom: 6px dashed #f5b301; }
+.site-footer { padding: 1.2rem 0; font-size: 0.9rem; }
+
+.card { border: 1px solid #e3e8ef; border-radius: 14px; }
+
+/* Ô nhập biển số trông như biển số thật */
+.plate-input {
+  width: 320px;
+  max-width: 80vw;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  border: 4px solid #111;
+  border-radius: 10px;
+  outline: none;
+}
+
+/* Biển số hiển thị */
+.plate {
+  display: inline-block;
+  background: #fff;
+  border: 2px solid #111;
+  border-radius: 6px;
+  padding: 0 0.5rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Mỗi lỗi vi phạm trong kết quả tra cứu */
+.violation-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  margin-top: 0.75rem;
+  border: 1px solid #e3e8ef;
+  border-left: 5px solid;
+  border-radius: 10px;
+}
+
+/* Màu theo trạng thái */
+.st-pending   { background: #fef3c7; color: #92400e; }
+.st-unpaid    { background: #fee2e2; color: #b91c1c; }
+.st-paid      { background: #dcfce7; color: #15803d; }
+.st-cancelled { background: #e2e8f0; color: #475569; }
+.st-border-unpaid    { border-left-color: #dc2626; }
+.st-border-paid      { border-left-color: #16a34a; }
+.st-border-cancelled { border-left-color: #94a3b8; }
+
+.fine-card { border-top: 5px solid #dc2626; }
+.qr-box { width: 220px; }
+
+/* Thẻ thống kê trang quản trị */
+.stat span { color: #64748b; font-size: 0.9rem; }
+.stat b { font-size: 1.6rem; }
+
+/* Ảnh nhỏ trong form sửa hồ sơ */
+.thumb { position: relative; display: inline-block; margin: 0 0.5rem 0.5rem 0; }
+.thumb img { width: 90px; height: 60px; object-fit: cover; border-radius: 6px; }
+.thumb button { position: absolute; top: -8px; right: -8px; padding: 0 6px; border-radius: 50%; }
+
+/* Khi in biên lai: ẩn menu và chân trang */
+@media print {
+  .site-nav, .site-footer { display: none; }
+}

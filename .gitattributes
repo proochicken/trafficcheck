@@ -1,0 +1,2 @@
+# Giu nguyen ky tu xuong dong CRLF cho file .bat (cmd cua Windows can CRLF)
+*.bat -text

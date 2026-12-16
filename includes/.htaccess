@@ -1,0 +1,2 @@
+# Không cho mở trực tiếp các file trong includes/
+Require all denied
