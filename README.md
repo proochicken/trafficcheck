@@ -3,6 +3,8 @@
 Website tra cứu phương tiện vi phạm giao thông, viết bằng **PHP thuần + MySQL + Bootstrap 5 + AJAX**.
 Giải thích chức năng và code chi tiết nằm trong **[HUONG_DAN.md](HUONG_DAN.md)**.
 
+**Bản chạy online (dự phòng):** https://wordpress-trafficcheck.infinityfreeapp.com/trafficcheck/
+
 ---
 
 ## Chạy trên một máy khác (ví dụ máy ở trường) – 3 bước
