@@ -18,8 +18,7 @@ Chọn **một** trong hai cách:
 ### Bước 2 – Có XAMPP
 
 - Máy đã cài XAMPP (thường ở `C:\xampp`): không cần làm gì thêm.
-- Máy chưa có XAMPP: cắm USB có **XAMPP Portable** (giải nén ở gốc USB, ví dụ `E:\xampp`).
-  Nếu USB nhận ký tự ổ khác lúc chuẩn bị, chạy `setup_xampp.bat` trong thư mục xampp một lần.
+- Máy **chưa có XAMPP**: bỏ qua bước 1 và 3, dùng **bản đầy đủ** ở mục bên dưới.
 
 > Nếu XAMPP Control Panel đang mở và Apache/MySQL đã được bật thì cứ để nguyên – script sẽ dùng luôn.
 
@@ -32,6 +31,16 @@ Script tự làm hết, trình duyệt sẽ tự mở trang web khi xong.
 
 **Tài khoản cán bộ:** `admin / admin123` hoặc `canbo / canbo123`
 **Biển số để thử tra cứu:** `51A-123.45`, `59B1-234.56`, `30H-678.90`
+
+---
+
+## Máy KHÔNG có XAMPP: bản đầy đủ (không cần cài gì)
+
+1. Vào https://github.com/proochicken/trafficcheck/releases → tải **trafficcheck-full.zip** (~145 MB, đã kèm Apache, PHP, MySQL, phpMyAdmin).
+2. Chuột phải → **Extract All**. Nên giải nén vào đường dẫn **không dấu, không khoảng trắng**, ví dụ `C:\tc` hoặc `D:\tc`.
+3. Nhấp đúp **`CHAY_TRAFFICCHECK.bat`**.
+
+Script sẽ: kiểm tra Visual C++ Runtime (thiếu thì tự mở link tải `vc_redist.x64.exe`) → sửa đường dẫn XAMPP theo chỗ bạn giải nén → gọi `setup.bat` (bật MySQL, Apache, import database, mở trình duyệt).
 
 ---
 
