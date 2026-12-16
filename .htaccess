@@ -1,0 +1,4 @@
+# Khong cho tai cac file khong phai trang web (database, script, tai lieu)
+<FilesMatch "\.(sql|bat|ps1|md|bak)$|^\.git">
+    Require all denied
+</FilesMatch>
