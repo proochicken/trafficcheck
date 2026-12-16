@@ -11,7 +11,17 @@ date_default_timezone_set('Asia/Ho_Chi_Minh');
 session_start();
 
 // ---------- Kết nối database ----------
-$pdo = new PDO('mysql:host=127.0.0.1;dbname=trafficcheck;charset=utf8mb4', 'root', '', [
+// Mặc định cho XAMPP. Trên hosting (InfinityFree) có thêm file config.local.php
+// ghi đè 4 biến này - file đó KHÔNG đưa lên GitHub (.gitignore) để giữ kín mật khẩu.
+$db_host = '127.0.0.1';
+$db_name = 'trafficcheck';
+$db_user = 'root';
+$db_pass = '';
+if (is_file(__DIR__ . '/config.local.php')) {
+    require __DIR__ . '/config.local.php';
+}
+
+$pdo = new PDO("mysql:host=$db_host;dbname=$db_name;charset=utf8mb4", $db_user, $db_pass, [
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,   // lỗi SQL -> ném Exception
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,         // mỗi dòng là mảng ['cột' => giá trị]
 ]);

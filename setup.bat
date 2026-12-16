@@ -96,7 +96,7 @@ set "MYSQL_PWD=%DBPW%"
 if errorlevel 1 goto :pw_fail
 echo [..] Ghi mat khau vao config.php
 set "CFG=%TARGET%\config.php"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$q=[string][char]39; $f=$env:CFG; $c=[IO.File]::ReadAllText($f); $p=$env:DBPW.Replace('\','\\').Replace($q,'\'+$q); $old=$q+'root'+$q+', '+$q+$q; $new=$q+'root'+$q+', '+$q+$p+$q; $c=$c.Replace($old,$new); [IO.File]::WriteAllText($f,$c,(New-Object Text.UTF8Encoding $false))"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$q=[string][char]39; $f=$env:CFG; $c=[IO.File]::ReadAllText($f); $p=$env:DBPW.Replace('\','\\').Replace($q,'\'+$q); $old='$db_pass = '+$q+$q+';'; $new='$db_pass = '+$q+$p+$q+';'; $c=$c.Replace($old,$new); [IO.File]::WriteAllText($f,$c,(New-Object Text.UTF8Encoding $false))"
 echo [OK] Da cap nhat config.php
 goto :pw_ok
 :pw_fail

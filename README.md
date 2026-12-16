@@ -67,7 +67,7 @@ File cấu hình Apache bị sửa đều được sao lưu thành `*.bak` bên 
 | Không tìm thấy XAMPP | Gõ đường dẫn khi được hỏi, ví dụ `D:\xampp` |
 | MySQL không khởi động được | Mở XAMPP Control Panel → **Start** dòng MySQL → bấm **Logs** xem lỗi. Hay gặp nhất: máy có sẵn một MySQL khác chiếm cổng 3306 → tắt service đó trong `services.msc` |
 | Apache không khởi động được | XAMPP Control Panel → **Config** (dòng Apache) → `httpd.conf` → đổi `Listen 80` thành một cổng khác, ví dụ `Listen 8081` → Start lại → mở `http://localhost:8081/trafficcheck/` |
-| Trang báo lỗi kết nối database / "Access denied" | Mở `C:\xampp\htdocs\trafficcheck\config.php`, sửa mật khẩu ở dòng `new PDO(..., 'root', '')` |
+| Trang báo lỗi kết nối database / "Access denied" | Mở `C:\xampp\htdocs\trafficcheck\config.php`, sửa dòng `$db_pass = '';` |
 | Trang trắng hoặc 404 | Kiểm tra thư mục đúng là `htdocs\trafficcheck` và địa chỉ có `/trafficcheck/` |
 | Font khác so với máy nhà | Máy không có Internet nên không tải được Google Font, web tự dùng Arial (vẫn là sans-serif) |
 | Máy chặn chạy file `.bat` | Làm theo mục **Làm thủ công** bên dưới |
