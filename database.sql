@@ -24,7 +24,7 @@ CREATE TABLE users (
     full_name     VARCHAR(100) NOT NULL,
     role          ENUM('admin','staff') NOT NULL DEFAULT 'staff',
     is_active     BOOLEAN NOT NULL DEFAULT TRUE
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
 -- 2. vehicles: thông tin phương tiện
@@ -37,7 +37,7 @@ CREATE TABLE vehicles (
     vehicle_type  ENUM('car','motorbike','truck') NOT NULL,
     brand         VARCHAR(100) NULL,
     color         VARCHAR(50)  NULL
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
 -- 3. violation_types: danh mục loại vi phạm
@@ -49,7 +49,7 @@ CREATE TABLE violation_types (
         name           VARCHAR(255) NOT NULL,
         description    TEXT NULL,
         reference_fine DECIMAL(12,0) NULL
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
 -- 4. violations: hồ sơ vi phạm (bảng trung tâm)
@@ -77,7 +77,7 @@ CREATE TABLE violations (
     FOREIGN KEY (created_by)        REFERENCES users(id)           ON DELETE RESTRICT,
     INDEX idx_status (status),
     INDEX idx_occurred (occurred_at)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
 -- 5. violation_evidence: ảnh bằng chứng của hồ sơ (1 hồ sơ - nhiều ảnh)
@@ -89,7 +89,7 @@ CREATE TABLE violation_evidence (
     file_path    VARCHAR(255) NOT NULL,          -- vd: uploads/evidence/ab12cd34.jpg
     uploaded_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (violation_id) REFERENCES violations(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
 -- 6. payments: các lần thanh toán của 1 hồ sơ (1 hồ sơ - nhiều lần thử)
@@ -111,7 +111,7 @@ CREATE TABLE payments (
     paid_at                 DATETIME NULL,
     FOREIGN KEY (violation_id) REFERENCES violations(id) ON DELETE CASCADE,
     INDEX idx_pay_status (status)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- =====================================================================
 --  DỮ LIỆU MẪU
